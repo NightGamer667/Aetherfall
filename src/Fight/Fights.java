@@ -12,9 +12,9 @@ public class Fights {
         if (enemies == Enemies.Goblin) {
             boolean inFight = true;
 
-            System.out.println("Ein Goblin erscheint!");
+            System.out.println("Ein "+ enemies.name() +" erscheint!");
 
-            Entity goblin = Enemies.Goblin.createMonster(player);
+            Entity enti = Enemies.Goblin.createMonster(player);
             while (inFight) {
 
                 System.out.println(player.getPlayerStats());
@@ -27,9 +27,9 @@ public class Fights {
                 switch (input.nextInt()) {
 
                     case 1:
-                        System.out.println(goblin.getName() + " greift an");
+                        System.out.println(enti.getName() + " greift an");
 
-                        player.setHP(Math.max(0, player.getHP() - goblin.getDamage()));
+                        player.setHP(Math.max(0, player.getHP() - enti.getDamage()));
 
 
                         System.out.println(player.getName()
