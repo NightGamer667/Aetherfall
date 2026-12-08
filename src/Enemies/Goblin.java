@@ -7,7 +7,7 @@ public class Goblin extends Entity {
 
 
     public Goblin() {
-        super("Goblin", 100, 0, 1);
+        super("Goblin", 100, 0, 1, 20);
     }
 
 
