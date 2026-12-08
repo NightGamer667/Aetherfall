@@ -1,4 +1,5 @@
 import Enemies.Enemies;
+import Enemies.Goblin;
 import Fight.Fights;
 import Items.items;
 import Locations.Places;
@@ -13,7 +14,7 @@ public class Main {
 
         boolean inFight = false;
 
-
+       //region initialization
         Scanner input = new Scanner(System.in);
         Fights fights = new Fights();
         Intro intro = new Intro();
@@ -22,6 +23,7 @@ public class Main {
         Player player = new Player(name, 90, 0, 1);
         Inventory Inv = player.getInventory();
         Inv.addItem(items.POTIONS, 10);
+        //endregion
 
 
 
@@ -33,7 +35,9 @@ public class Main {
         int choice = input.nextInt();
 
         switch (choice) {
-            case 1 -> fights.startFight(player, input, Enemies.Goblin);
+            case 1 -> {
+                fights.startFight(player, input, Enemies.Goblin);
+            }
             case 2 -> System.out.println("Potion ammount: " + player.getInventory().getAmount(items.POTIONS));
             case 3 -> System.out.println("Dein Inventar ist leer.");
             default -> System.out.println("Ungültige Eingabe!");
