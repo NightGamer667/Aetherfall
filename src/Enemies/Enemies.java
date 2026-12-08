@@ -28,31 +28,30 @@ public enum Enemies {
                 return dragon;
             }
             case ORGS -> {
-                Goblin goblin = new Orgs();
-                goblin.checkPlayerLevel(player);
-                return goblin;
+                Orgs orgs = new Orgs();
+                orgs.checkPlayerLevel(player);
+                return orgs;
             }
             case WOLF -> {
                 Wolf wolf = new Wolf();
                 wolf.checkPlayerLevel(player);
-                return goblin;
+                return wolf;
             }
             case OGER -> {
                 Oger oger = new Oger();
                 oger.checkPlayerLevel(player);
-                return Oger;
+                return oger;
             }
             case THIEF -> {
                 Thief thief = new Thief();
                 thief.checkPlayerLevel(player);
-                return Thief;
+                return thief;
             }
             case SLAVER -> {
                 Slaver slaver = new Slaver();
                 slaver.checkPlayerLevel(player);
-                return Slaver;
+                return slaver;
             }
-
 
         }
 
