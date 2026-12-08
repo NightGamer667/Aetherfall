@@ -1,6 +1,8 @@
 package Parents;
 
 
+import player.Player;
+
 public class Entity {
 
     private String Name;
@@ -41,6 +43,12 @@ public class Entity {
 
     public void setLevel(int Level) {
         this.Level = Level;
+    }
+
+    public void checkPlayerLevel(Player p) {
+        if (p.getLevel() >= 1) {
+            setLevel(Math.max(0, p.getLevel() - 1));
+        }
     }
 
     public void setMana(int Mana) {
