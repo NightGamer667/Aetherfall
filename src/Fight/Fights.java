@@ -1,25 +1,20 @@
 package Fight;
 
 import Enemies.Enemies;
-import Enemies.Goblin;
 import Parents.Entity;
 import player.Player;
 import java.util.Scanner;
 
-public class Fightsgoblin {
+public class Fights {
 
-    public void startFight(Player player, Scanner input) {
+    public void startFight(Player player, Scanner input, Enemies enemies) {
 
-        boolean inFight = true;
+        if (enemies == Enemies.Goblin) {
+            boolean inFight = true;
 
             System.out.println("Ein Goblin erscheint!");
 
-
             Entity goblin = Enemies.Goblin.createMonster(player);
-
-
-
-
             while (inFight) {
 
                 System.out.println(player.getPlayerStats());
@@ -60,5 +55,6 @@ public class Fightsgoblin {
             }
 
 
+        }
     }
 }
