@@ -9,12 +9,14 @@ public class Entity {
     private int Livepoints;
     private int Mana;
     private int Level;
+    private int Damage;
 
-    public Entity(String Name, int Livepoints, int Mana, int Level) {
+    public Entity(String Name, int Livepoints, int Mana, int Level, int Damage) {
         this.Name = Name;
         this.Livepoints = Livepoints;
         this.Mana = Mana;
         this.Level = Level;
+        this.Damage = Damage;
     }
 
     public String getName() {
@@ -33,9 +35,15 @@ public class Entity {
         return Level;
     }
 
+    public int getDamage() {
+        return Damage;
+    }
+
     public void setName(String name) {
         Name = name;
     }
+
+    public void setDamage(int damage) { this.Damage = damage; }
 
     public void setLivepoints(int Livepoints) {
         this.Livepoints = Livepoints;
