@@ -5,10 +5,10 @@ public class Intro {
 
     public String getIntro() {
         return """
-                ========================================
-                               AETHERFALL
-                           The Forgotten Gods
-                ========================================
+                     ========================================
+                                    AETHERFALL
+                                The Forgotten Gods
+                     ========================================
 
                 Vor 1000 Jahren herrschten sieben Götter über die Welt Elyndor.
                 Zeit, Raum, Leben, Tod, Schöpfung, Zerstörung und Chaos.

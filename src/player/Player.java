@@ -3,13 +3,13 @@ package player;
 public class Player {
 
     String Name;
-    int Livepoints;
+    int HP;
     int Mana;
     int Level;
 
-    public Player(String Name, int Livepoints, int Mana, int Level) {
+    public Player(String Name, int HP, int Mana, int Level) {
         this.Name = Name;
-        this.Livepoints = Livepoints;
+        this.HP = HP;
         this.Mana = Mana;
         this.Level = Level;
     }
@@ -21,8 +21,8 @@ public class Player {
         return Name;
     }
 
-    public int getLivepoints() {
-        return Livepoints;
+    public int getHP() {
+        return HP;
     }
 
     public int getMana() {
@@ -33,13 +33,22 @@ public class Player {
         return Level;
     }
 
-    // Rekonstruiert: Die Main benutzt diese Methode bereits.
-    public void setLivepoints(int Livepoints) {
-        this.Livepoints = Livepoints;
+
+    public void setName(String name) {
+        Name = name;
+    }
+    public void setMana(int mana) {
+        Mana = mana;
+    }
+    public void setLevel(int level) {
+        Level = level;
+    }
+    public void setHP(int HP) {
+        this.HP = HP;
     }
 
-    // Rekonstruiert: Das ursprüngliche Ausgabeformat ist unbekannt.
+
     public String getPlayerStats() {
-        return Name + " (HP: " + Livepoints + ", Mana: " + Mana + ", Level: " + Level + ")";
+        return Name + " (HP: " + HP + ", Mana: " + Mana + ", Level: " + Level + ")";
     }
 }

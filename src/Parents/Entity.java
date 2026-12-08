@@ -1,6 +1,6 @@
 package Parents;
 
-// Rekonstruiert anhand des Goblin-Konstruktors und der verwendeten Methoden.
+
 public class Entity {
 
     private String Name;
@@ -29,6 +29,10 @@ public class Entity {
 
     public int getLevel() {
         return Level;
+    }
+
+    public void setName(String name) {
+        Name = name;
     }
 
     public void setLivepoints(int Livepoints) {
