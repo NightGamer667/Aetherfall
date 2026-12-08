@@ -8,24 +8,17 @@ import java.util.Scanner;
 
 public class Fightsgoblin {
 
-    public boolean startFight(Player player, Scanner input) {
+    public void startFight(Player player, Scanner input) {
 
-        boolean inFight = false;
-        int choice = input.nextInt();
+        boolean inFight = true;
 
-        switch (choice) {
-            case 1 -> System.out.println("Ein Goblin erscheint!");
-            case 2 -> System.out.println("Du gehst zurück.");
-            case 3 -> System.out.println("Dein Inventar ist leer.");
-            default -> System.out.println("Ungültige Eingabe!");
-        }
+            System.out.println("Ein Goblin erscheint!");
 
-        if (choice == 1) {
 
             Entity goblin = Enemies.Goblin.createMonster(player);
 
 
-            inFight = true;
+
 
             while (inFight) {
 
@@ -65,7 +58,7 @@ public class Fightsgoblin {
                         break;
                 }
             }
-        }
-        return inFight;
+
+
     }
 }

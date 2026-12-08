@@ -2,6 +2,7 @@ package player;
 
 public class Player {
 
+    private final Inventory inventory = new Inventory();
     String Name;
     int HP;
     int Mana;
@@ -14,7 +15,8 @@ public class Player {
         this.Level = Level;
     }
 
-    public Player() {
+    public Inventory getInventory() {
+        return inventory;
     }
 
     public String getName() {

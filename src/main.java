@@ -1,5 +1,6 @@
 import Enemies.Goblin;
 import Fight.Fightsgoblin;
+import Items.items;
 import Locations.Places;
 import Story.Intro;
 import player.Inventory;
@@ -12,13 +13,17 @@ public class Main {
 
         boolean inFight = false;
 
-        Inventory inventory = new Inventory();
+
         Scanner input = new Scanner(System.in);
         Fightsgoblin fightsgoblin = new Fightsgoblin();
         Intro intro = new Intro();
         System.out.println(intro.getIntro());
         String name = input.nextLine();
         Player player = new Player(name, 90, 0, 1);
+        Inventory Inv = player.getInventory();
+        Inv.addItem(items.POTIONS, 10);
+
+
 
         System.out.println(player.getPlayerStats() + " Standort: " + Places.Forest);
         System.out.println("1. Weitergehen");
@@ -28,8 +33,8 @@ public class Main {
         int choice = input.nextInt();
 
         switch (choice) {
-            case 1 -> System.out.println(fightsgoblin.startFight(player, input));
-            case 2 -> System.out.println("Du gehst zurück.");
+            case 1 -> fightsgoblin.startFight(player, input);
+            case 2 -> System.out.println("Potion ammount: " + player.getInventory().getAmount(items.POTIONS));
             case 3 -> System.out.println("Dein Inventar ist leer.");
             default -> System.out.println("Ungültige Eingabe!");
         }

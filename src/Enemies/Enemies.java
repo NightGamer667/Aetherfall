@@ -14,6 +14,7 @@ public enum Enemies {
             case Goblin -> {
                 Goblin goblin = new Goblin();
                 goblin.checkPlayerLevel(player);
+                return goblin;
             }
 
 
