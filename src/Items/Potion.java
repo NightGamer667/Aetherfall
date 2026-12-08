@@ -1,19 +1,20 @@
 package Items;
 
-import Locations.Places;
-import player.Inventory;
+import Parents.ItemMaster;
 import player.Player;
 
-public class Potion {
+public class Potion extends ItemMaster {
 
-    public void getUsed(Player player) {
-        Inventory inventory = new Inventory();
-
-        if(inventory.getAmount(items.POTIONS) > 0) {
-            player.setHP(player.getHP() + 20);
-        }
+    public Potion(items items) {
+        super(items);
     }
 
+    public void getUsed(Player player) {
 
+        if (player.getInventory().getAmount(getItemType()) > 0) {
 
+            player.setHP(player.getHP() + getItemType().getStrength());
+
+        }
+    }
 }
