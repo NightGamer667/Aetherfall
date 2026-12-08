@@ -29,7 +29,7 @@ public class Fights {
                     case 1:
                         System.out.println(goblin.getName() + " greift an");
 
-                        player.setHP(Math.max(0, player.getHP() - 20));
+                        player.setHP(Math.max(0, player.getHP() - goblin.getDamage()));
 
 
                         System.out.println(player.getName()
