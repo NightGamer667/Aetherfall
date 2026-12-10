@@ -11,12 +11,14 @@ public class Entity {
     private int Level;
     private int Damage;
 
+
     public Entity(String Name, int Livepoints, int Mana, int Level, int Damage) {
         this.Name = Name;
         this.Livepoints = Livepoints;
         this.Mana = Mana;
         this.Level = Level;
         this.Damage = Damage;
+
     }
 
     public String getName() {

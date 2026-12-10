@@ -4,6 +4,7 @@ import Items.Potion;
 import Items.items;
 import Locations.Places;
 import Locations.Shop;
+import Parents.ItemMaster;
 import Story.City;
 import Story.Intro;
 import player.Inventory;
@@ -22,9 +23,12 @@ public class Main {
         Intro intro = new Intro();
         City city = new City();
         Shop shop = new Shop();
+
+        //endregion
+
+        //region Intro
         System.out.println(intro.getIntro());
         String name = input.nextLine();
-
         Player player = new Player(name, 90, 0, 1);
         Inventory Inv = player.getInventory();
         Inv.addItem(items.POTIONS_SMALL, 10);
@@ -40,11 +44,9 @@ public class Main {
         int choice = input.nextInt();
 
         switch (choice) {
-            case 1 -> {
-                fights.startFight(player, input, Enemies.Goblin);
-            }
+            case 1 -> {fights.startFight(player, input, Enemies.Goblin);}
             case 2 -> System.out.println("Potion ammount: " + player.getInventory().getAmount(items.POTIONS_SMALL));
-            case 3 -> shop.getShop();
+            case 3 -> city.getCity();
             default -> System.out.println("Ungültige Eingabe!");
         }
 
