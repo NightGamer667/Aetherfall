@@ -6,23 +6,23 @@ import Game.Main;
 import Items.items;
 import Story.City;
 import Story.Intro;
+import player.Inventory;
 
 import java.util.Scanner;
 
 public class Forest {
 
-    public Forest() {
+    public void getForest(){
 
         //region initialization
         Scanner input = new Scanner(System.in);
         Fights fights = new Fights();
 
-
         //endregion
 
 
 
-        System.out.println(Main.getPlayer() + " Standort: " + Places.Forest);
+        System.out.println(Main.getPlayer().getName() + " Standort: " + Places.Forest);
         System.out.println("1. Weitergehen");
         System.out.println("2. Umkehren");
         System.out.println("3. Inventar öffnen");
@@ -30,11 +30,13 @@ public class Forest {
         int choice = input.nextInt();
 
         switch (choice) {
-            case 1 -> {fights.startFight(Main.getPlayer(), input, Enemies.Goblin, true);}
+            case 1 -> {fights.startFight(Main.getPlayer(), input, Enemies.Goblin);}
             case 2 -> System.out.println("Potion ammount: " + Main.getPlayer().getInventory().getAmount(items.POTIONS_SMALL));
-            case 3 -> fights.startFight(Main.getPlayer(), input, Enemies.DRAGON, true);
+            case 3 -> System.out.println(Main.getPlayer().getInventory().hasItem(items.POTIONS_SMALL));
             default -> System.out.println("Ungültige Eingabe!");
         }
+
     }
+
 
 }

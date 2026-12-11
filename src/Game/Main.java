@@ -2,6 +2,7 @@ package Game;
 
 import Fight.Fights;
 import Items.items;
+import Locations.Forest;
 import Locations.Shop;
 import Story.City;
 import Story.Intro;
@@ -19,6 +20,7 @@ public class Main {
        //region initialization
         Scanner input = new Scanner(System.in);
         Intro intro = new Intro();
+        Forest forest = new Forest();
         //endregion
 
         //region Intro
@@ -28,6 +30,8 @@ public class Main {
         Inventory Inv = player.getInventory();
         Inv.addItem(items.POTIONS_SMALL, 10);
         //endregion
+
+        forest.getForest();
 
 
     }

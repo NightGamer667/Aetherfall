@@ -9,7 +9,7 @@ public class Inventory {
     private HashMap<items, Integer> inventory = new HashMap<>();
 
     public void addItem(items item, int amount) {
-        inventory.put (item, amount);
+        inventory.put(item, amount);
     }
     public void removeItem(items item, int amount) {
         inventory.remove(item, amount);

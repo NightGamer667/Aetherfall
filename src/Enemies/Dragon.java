@@ -4,6 +4,6 @@ import Parents.Entity;
 
 public class Dragon extends Entity {
     public Dragon() {
-        super("Dragon", 1000, 120, 1, 100);
+        super("Drache", 1000, 120, 1, 100);
     }
 }
