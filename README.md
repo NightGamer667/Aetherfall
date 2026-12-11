@@ -34,7 +34,7 @@ The project is organized into packages with separate responsibilities.
 
 ```text
 src/
-├── Main.java
+├── Game.Main.java
 ├── Enemies/
 │   ├── Enemies.java
 │   └── Goblin.java
@@ -125,14 +125,14 @@ If the source files are located under `src/`, run the following commands from th
 ```powershell
 $files = Get-ChildItem -Path src -Recurse -Filter *.java
 javac -encoding UTF-8 -d out $files.FullName
-java -cp out Main
+java -cp out Game.Main
 ```
 
 **Linux / macOS**
 
 ```bash
 find src -name '*.java' -print0 | xargs -0 javac -encoding UTF-8 -d out
-java -cp out Main
+java -cp out Game.Main
 ```
 
 ## Gameplay Preview

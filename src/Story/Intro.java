@@ -1,9 +1,14 @@
 package Story;
 
 
+import java.util.Scanner;
+
 public class Intro {
 
     public String getIntro() {
+
+
+
         return """
                      ========================================
                                     AETHERFALL
@@ -36,6 +41,8 @@ public class Intro {
 
                 ========================================
                 Wie lautet dein Name?
-                """;
+                """ ;
+
     }
+
 }
