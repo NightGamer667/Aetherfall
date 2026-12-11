@@ -12,7 +12,7 @@ public enum Enemies {
     WOLF,
     OGER,
     THIEF,
-    SLAVER;
+    Fairy;
 
 
     public Entity createMonster(Player player) {
@@ -47,10 +47,10 @@ public enum Enemies {
                 thief.checkPlayerLevel(player);
                 return thief;
             }
-            case SLAVER -> {
-                Slaver slaver = new Slaver();
-                slaver.checkPlayerLevel(player);
-                return slaver;
+            case Fairy -> {
+                Fairy Fairy = new Fairy();
+                Fairy.checkPlayerLevel(player);
+                return Fairy;
             }
 
         }

@@ -44,9 +44,9 @@ public class Main {
         int choice = input.nextInt();
 
         switch (choice) {
-            case 1 -> {fights.startFight(player, input, Enemies.Goblin);}
+            case 1 -> {fights.startFight(player, input, Enemies.Goblin, true);}
             case 2 -> System.out.println("Potion ammount: " + player.getInventory().getAmount(items.POTIONS_SMALL));
-            case 3 -> city.getCity();
+            case 3 -> fights.startFight(player, input, Enemies.DRAGON, true);
             default -> System.out.println("Ungültige Eingabe!");
         }
 
