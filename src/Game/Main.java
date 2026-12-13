@@ -23,7 +23,7 @@ public class Main {
         Forest forest = new Forest();
         //endregion
 
-        //region Intro
+       //region Intro
         System.out.println(intro.getIntro());
         String name = input.nextLine();
         player = new Player(name, 90, 0, 1);
