@@ -1,6 +1,7 @@
 package Fight;
 
 import Enemies.Enemies;
+import Locations.Forest;
 import Parents.Entity;
 import player.Player;
 import java.util.Scanner;
@@ -12,7 +13,7 @@ public class Fights {
 
         boolean inFight = true;
         Entity enti = enemies.createMonster(player);
-
+        Forest forest = new Forest();
 
 
 
@@ -33,12 +34,21 @@ public class Fights {
 
                         System.out.println(enti.getName() + " greift an");
 
+                        enti.setLivepoints(Math.max(0, enti.getLivepoints() - player.getDamage()));
+
                         if (enti.getLivepoints() > 0 ){
-                            enti.setLivepoints(Math.max(0, enti.getLivepoints() - player.getDamage()));
+
+
                             player.setHP(Math.max(0, player.getHP() - enti.getDamage()));
+
                            player.getPlayerStats();
-                        }else{
+
+                        } else {
+
                             player.getPlayerStats();
+                            inFight = false;
+                            forest.getForest();
+
 
                         }
 
