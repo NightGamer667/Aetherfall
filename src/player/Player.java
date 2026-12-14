@@ -7,12 +7,14 @@ public class Player {
     int HP;
     int Mana;
     int Level;
+    int Damage;
 
-    public Player(String Name, int HP, int Mana, int Level) {
+    public Player(String Name, int HP, int Mana, int Level, int damage) {
         this.Name = Name;
         this.HP = HP;
         this.Mana = Mana;
         this.Level = Level;
+        this.Damage = damage;
     }
 
     public Inventory getInventory() {
@@ -35,6 +37,9 @@ public class Player {
         return Level;
     }
 
+    public int getDamage() {
+        return Damage;
+    }
 
     public void setName(String name) {
         Name = name;
@@ -47,6 +52,9 @@ public class Player {
     }
     public void setHP(int HP) {
         this.HP = HP;
+    }
+    public void setDamage(int damage) {
+        Damage = damage;
     }
 
 

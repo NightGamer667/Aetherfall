@@ -13,7 +13,7 @@ public class Potion extends ItemMaster {
 
         if (player.getInventory().getAmount(getItemType()) > 0) {
 
-            player.setHP(player.getHP() + getItemType().getStrength());
+            player.setHP(Math.min(120, player.getHP() + getItemType().getStrength()));
             player.getInventory().removeItem(getItemType(), 1);
 
         }

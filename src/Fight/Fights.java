@@ -33,6 +33,7 @@ public class Fights {
 
                         System.out.println(enti.getName() + " greift an");
 
+                        enti.setLivepoints(Math.max(0, enti.getLivepoints() - player.getDamage()));
                         player.setHP(Math.max(0, player.getHP() - enti.getDamage()));
                         System.out.println(player.getName() + " hat nur noch " + player.getHP() + " Lebenspunkte");
 

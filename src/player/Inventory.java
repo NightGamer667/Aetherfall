@@ -10,7 +10,12 @@ public class Inventory {
     private HashMap<items, Integer> inventory = new HashMap<>();
 
     public void addItem(items item, int amount) {
-        inventory.put(item, amount);
+        int current = getAmount(item);
+        if (amount > 0){
+            int newammount = current + amount;
+            inventory.put(item, newammount);
+        }
+
     }
 
     public int getAmount(items item) {
