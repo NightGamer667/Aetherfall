@@ -21,6 +21,7 @@ public class Fights {
 
             while (inFight) {
 
+
                 System.out.println(player.getPlayerStats());
                 System.out.println("\nWas tust du?\n");
 
