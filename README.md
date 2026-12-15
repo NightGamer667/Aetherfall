@@ -2,102 +2,91 @@
 
 ![Java](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-Early%20Prototype-yellow)
-![Type](https://img.shields.io/badge/Type-Text--Based%20RPG-blue)
+![Genre](https://img.shields.io/badge/Genre-Text--Based%20Fantasy%20RPG-blue)
 
-Aetherfall is a text-based fantasy RPG written in Java 17 and a personal learning project focused on object-oriented programming, reusable game systems and practical Java development.
+**Aetherfall** is a text-based fantasy RPG written in Java 17. It is a personal learning project focused on practicing Java, object-oriented programming, classes, inheritance, enums, collections and basic game systems.
+
+The game is currently a console prototype. The long-term goal is to develop it further and potentially create a 2D version with **libGDX**.
 
 ## Story
 
-A thousand years ago, seven gods ruled Elyndor. Their war shattered the old world in an event known as Aetherfall. The player awakens in a dark forest with no memories except their name. Forgotten powers are beginning to stir again.
+A thousand years ago, seven gods ruled the world of **Elyndor**: Time, Space, Life, Death, Creation, Destruction and Chaos.
 
-## Development progress – December 14, 2026
+Their conflict caused a devastating war that shattered the old world. Kingdoms fell, civilizations disappeared and the gods faded from history. This catastrophe became known as **Aetherfall**.
 
-[Reviewed source snapshot](https://github.com/NightGamer667/Aetherfall/tree/d910267d1758c3f9b3dd8c7d7ad86d0c98777727)
+New kingdoms and civilizations rose from the ruins. Humans, elves, dwarves, demons and many other races now struggle for power and survival. But the old powers have never truly disappeared.
 
-22 Java source files across eight packages, seven enemy types and three potion types.
+You awaken in a dark forest with no memory of how you got there. The only thing you remember is your name.
 
-| System | Status | Current implementation |
-|---|---|---|
-| Story introduction | Implemented | World background and name prompt |
-| Character initialization | Implemented | Name, HP, mana, level, attack damage and starting inventory |
-| Entity model | Implemented | Shared enemy attributes and damage |
-| Enemy factory | Implemented | Enum-based creation of seven enemy types |
-| Enemy scaling | Prototype | Player-relative level; minimum level and stat scaling need refinement |
-| Inventory | Prototype | HashMap quantities; positive item additions stack, removal checks stock and deletes empty entries; menu integration pending |
-| Potions | Prototype | Three strengths and prices; healing consumes one potion and is capped at 120 HP; a dynamic maxHP attribute and menu integration are pending |
-| Combat | Prototype | One reusable combat loop, selected enemy factory, player and enemy damage, zero-HP checks, victory detection and escape; defense and victory feedback pending |
-| Exploration | Prototype | Forest menu is connected to Main; victory reopens the forest through a nested method call; persistent game loop pending |
-| City and shops | Prototype | Menus and price display; transitions and purchases missing |
-| XP, gold and progression | Planned | No reward or progression system |
-| Equipment, skills and quests | Planned | Not implemented |
-| Save/load | Planned | Not implemented |
-| Graphical interface | Future goal | Currently console-based |
+**And your story begins...**
 
-**Current playable state:** `Game.Main` displays the introduction, reads the player's name, initializes the character with 90 HP, 0 mana, level 1 and 25 attack damage, adds ten small potions and opens the forest menu. Choosing to continue starts a Goblin fight. Player attacks reduce enemy HP, and surviving enemies counterattack. A defeated enemy ends the combat loop and opens the forest again via a nested method call. The inventory menu currently checks whether a small potion exists rather than displaying all items. This review is based on source inspection, not a build or playtest.
+## Current development status
 
-### Latest changes (December 14)
+Based on the latest repository commit: [`c172785`](https://github.com/NightGamer667/Aetherfall/commit/c172785a37d9087a8364b18ea4a23cccc5841822) — December 15, 2026.
 
-- Added player attack damage and reciprocal combat with HP clamped to zero.
-- Prevented defeated enemies from counterattacking; introduced an unfinished `Win` class for victory text.
-- Fixed inventory stacking and quantity removal, including deletion of empty entries.
-- Potions consume one item and heal up to a fixed cap of 120 HP.
+Aetherfall currently contains **22 Java source files across eight packages**.
 
-### Current limitations
+### Implemented
 
-- Victory returns to the forest through a nested call; a central game loop and a shared `Scanner` are still needed.
-- The victory message is not connected, and some combat text and stat output need refinement.
-- Defense is a placeholder, and potion use is not accessible from the combat menu.
-- Enemy scaling changes level only; a level-1 player can encounter level-0 enemies.
-- Gold, XP, rewards, shop transactions and save/load remain planned.
+- **Story introduction:** Displays the background of Elyndor and asks the player for a name.
+- **Player creation:** Initializes a character with 90 HP, 0 mana, level 1 and 15 base damage.
+- **Starting inventory:** Adds 10 small health potions.
+- **Gold:** The player starts with 1,000 gold. The `Player` class includes methods to read, set and add money.
+- **Entity system:** A shared `Entity` class provides common attributes for enemies.
+- **Enemy types:** Seven enemy types are defined and can be created through the `Enemies` enum.
+- **Combat:** A reusable combat method handles player attacks, enemy counterattacks, fleeing and defeat detection.
+- **Random damage:** Player attacks deal a random amount between 15 and 25 damage with the current starting stats.
+- **Enemy information:** The current enemy's name, HP, mana and level can be displayed.
+- **Gold rewards:** Defeating an enemy currently awards a random amount between 10 and 29 gold.
+- **Inventory management:** Items are stored in a `HashMap`; quantities can be added, checked and removed. Adding an existing item increases its quantity.
+- **Inventory output:** The inventory is printed using a `StringBuilder`.
+- **Potion data:** Three potion types have defined healing values and prices. The potion-use method consumes one potion and caps healing at 120 HP.
+- **Initial file creation:** A file named `Save` is created if it does not already exist. It currently receives the player's name, HP, mana, level and damage.
 
-## Project structure
+### Current gameplay flow
 
-```text
-src/
-├── Game/Main.java
-├── Enemies/
-│   ├── Enemies.java
-│   ├── Dragon.java
-│   ├── Fairy.java
-│   ├── Goblin.java
-│   ├── Oger.java
-│   ├── Orgs.java
-│   ├── Thief.java
-│   └── Wolf.java
-├── Fight/
-│   ├── Fights.java
-│   └── Win.java
-├── Items/
-│   ├── items.java
-│   └── Potion.java
-├── Locations/
-│   ├── Forest.java
-│   ├── Places.java
-│   └── Shop.java
-├── Parents/
-│   ├── Entity.java
-│   └── ItemMaster.java
-├── Story/
-│   ├── Intro.java
-│   └── City.java
-└── player/
-    ├── Player.java
-    └── Inventory.java
-```
+1. The introduction is displayed and the player enters a name.
+2. The player is initialized with the starting stats, 1,000 gold and 10 small potions.
+3. The inventory is printed.
+4. The game opens the forest menu.
+5. Choosing to continue starts a fight against a Goblin.
+6. The player can attack, choose the unfinished defense option or flee.
+7. Player attacks deal random damage. If the enemy survives, it counterattacks.
+8. Defeating the enemy awards gold and returns to the forest menu.
+
+### In progress / not implemented yet
+
+| System | Current state |
+|---|---|
+| Save/load | Only initial file creation exists. The game does not load saved data or update the file after gameplay. |
+| Inventory menu | The inventory can be printed, but the forest menu does not yet provide a complete item-selection interface. |
+| Potion use | The healing method exists, but potion use is not connected to the combat menu. |
+| Maximum HP | Potion healing currently uses a fixed limit of 120 HP; the player has no separate `maxHP` attribute yet. |
+| Defense | The combat option is currently a placeholder. |
+| Victory screen | A `Win` class exists, but its message is not integrated into combat yet. |
+| Shops | The shop currently displays the small potion price; buying and selling are not implemented. |
+| City | A basic city menu exists, but its options are not connected. |
+| Enemy scaling | Enemy level adjustment is rudimentary and still needs balancing. |
+| Game loop | Returning from combat currently calls the forest method again instead of using one central game loop. |
+| Input handling | Input validation and using one shared `Scanner` throughout the game still need improvement. |
+
+**Save-file note:** The current `Save` file is only an early experiment with file writing. It is not a functioning save system: existing files are not loaded or overwritten, and gold and inventory are not stored.
 
 ## Enemy types
 
-| Enemy | Base HP | Base damage |
-|---|---:|---:|
-| Goblin | 100 | 20 |
-| Wolf | 100 | 20 |
-| Fairy | 100 | 30 |
-| Thief | 100 | 30 |
-| Org | 100 | 40 |
-| Oger | 100 | 50 |
-| Drache (Dragon) | 1000 | 100 |
+| Enemy | Base HP | Base mana | Base damage |
+|---|---:|---:|---:|
+| Goblin | 100 | 0 | 20 |
+| Wolf | 100 | 0 | 20 |
+| Fairy | 100 | 0 | 30 |
+| Thief | 100 | 0 | 30 |
+| Org | 100 | 0 | 40 |
+| Oger | 100 | 0 | 50 |
+| Dragon (Drache) | 1,000 | 120 | 100 |
 
-## Potion types
+The forest currently starts encounters with Goblins. The other enemy types are available through the enemy factory but are not yet selected by the forest menu.
+
+## Items and potions
 
 | Potion | Healing | Listed price |
 |---|---:|---:|
@@ -105,82 +94,129 @@ src/
 | Medium | 50 HP | 200 gold |
 | Large | 100 HP | 400 gold |
 
-## Roadmap
+The inventory uses an enum (`Items.items`) as the key and an integer as the quantity. This allows multiple copies of the same item to be stacked.
 
-### Core combat and playable game loop
+## Project structure
 
-- [x] Player and enemy models
-- [x] Enum-based enemy factory
-- [x] Separate combat class
-- [x] Enemy damage, player death and escape logic
-- [x] Connect forest and combat to the main game flow
-- [x] Use selected enemy in a single reusable combat loop
-- [x] Implement player attacks and enemy defeat detection
-- [ ] Add victory feedback and rewards
-- [ ] Implement defense and potion use during combat
-- [ ] Fix minimum enemy level and add stat scaling
-- [ ] Validate input and use one shared Scanner
-- [ ] Return to exploration through a persistent game loop rather than nested calls
-
-### Inventory and economy
-
-- [x] HashMap inventory
-- [x] Three potion types and basic healing method
-- [x] Correct item stacking and removal
-- [x] Consume potions and enforce a fixed 120 HP healing cap
-- [ ] Add dynamic maximum HP to Player
-- [ ] Connect inventory display and potion selection to the game menus
-- [ ] Gold, combat rewards and trading
-- [ ] Weapons, armor and equipment
-
-### World and character progression
-
-- [x] Introductory story
-- [x] Forest, city and shop prototypes
-- [ ] Persistent exploration loop and location transitions
-- [ ] XP, level progression and loot
-- [ ] Races, classes and abilities
-- [ ] NPCs, dialogue, quests and dungeons
-
-### Technical improvements
-
-- [ ] Improve encapsulation and naming conventions
-- [x] Remove duplicate enemy-specific combat loops
-- [ ] Reduce shared static state
-- [ ] Save and load
-- [ ] Automated tests
-- [ ] Explore a graphical 2D version with libGDX
+```text
+Aetherfall/
+├── src/
+│   ├── Game/Main.java
+│   ├── Enemies/
+│   │   ├── Enemies.java
+│   │   ├── Dragon.java
+│   │   ├── Fairy.java
+│   │   ├── Goblin.java
+│   │   ├── Oger.java
+│   │   ├── Orgs.java
+│   │   ├── Thief.java
+│   │   └── Wolf.java
+│   ├── Fight/
+│   │   ├── Fights.java
+│   │   └── Win.java
+│   ├── Items/
+│   │   ├── items.java
+│   │   └── Potion.java
+│   ├── Locations/
+│   │   ├── Forest.java
+│   │   ├── Places.java
+│   │   └── Shop.java
+│   ├── Parents/
+│   │   ├── Entity.java
+│   │   └── ItemMaster.java
+│   ├── Story/
+│   │   ├── City.java
+│   │   └── Intro.java
+│   └── player/
+│       ├── Inventory.java
+│       └── Player.java
+└── README.md
+```
 
 ## Getting started
 
-Requires JDK 17 or newer. Clone the repository, open it in IntelliJ IDEA, select Java 17 as the project SDK, mark `src` as Sources Root if necessary and run `src/Game/Main.java`.
+### Requirements
+
+- JDK 17 or newer
+- IntelliJ IDEA or another Java IDE
+
+### Run with IntelliJ IDEA
+
+1. Clone or download the repository.
+2. Open the project in IntelliJ IDEA.
+3. Set the project SDK to Java 17 or newer.
+4. Make sure `src` is marked as the Sources Root if IntelliJ has not detected it automatically.
+5. Open `src/Game/Main.java`.
+6. Run the `main` method.
 
 ```bash
 git clone https://github.com/NightGamer667/Aetherfall.git
-cd Aetherfall
 ```
 
-Windows (PowerShell):
+There is currently no Maven or Gradle build configuration in the repository.
 
-```powershell
-$files = Get-ChildItem -Path src -Recurse -Filter *.java
-javac --release 17 -encoding UTF-8 -d out $files.FullName
-java -cp out Game.Main
-```
+## Roadmap
 
-Linux / macOS:
+### Core gameplay
+- [x] Create the player and enemy entity classes
+- [x] Add an enum-based enemy factory
+- [x] Implement the basic combat loop
+- [x] Add random player attack damage
+- [x] Add enemy counterattacks and defeat detection
+- [x] Add fleeing
+- [x] Add basic gold rewards
+- [ ] Finish the victory screen
+- [ ] Implement defense
+- [ ] Add potion use during combat
+- [ ] Add input validation
+- [ ] Build a central game loop
 
-```bash
-find src -name '*.java' -print0 | xargs -0 javac --release 17 -encoding UTF-8 -d out
-java -cp out Game.Main
-```
+### Inventory and economy
+- [x] Store items in a `HashMap`
+- [x] Stack item quantities
+- [x] Remove items and clear entries when their quantity reaches zero
+- [x] Print the inventory
+- [x] Define potion healing values and prices
+- [x] Add a basic player gold balance
+- [ ] Add a complete inventory menu
+- [ ] Implement buying and selling
+- [ ] Add weapons, armor and equipment
+- [ ] Add a dynamic maximum HP value
 
-## Learning objectives
+### World and progression
+- [x] Write the introductory story
+- [x] Add a forest menu
+- [x] Create basic city and shop classes
+- [ ] Connect locations and their menus
+- [ ] Add experience points and level progression
+- [ ] Add quests, NPCs and dialogue
+- [ ] Add more encounters and locations
 
-Object-oriented programming, inheritance, encapsulation, polymorphism, enums, factory methods, Java collections, object references, control flow, modular design, debugging and Git.
+### Technical goals
+- [x] Split the project into packages and classes
+- [ ] Improve encapsulation and naming consistency
+- [ ] Use one shared `Scanner`
+- [ ] Implement complete save/load functionality
+- [ ] Add automated tests
+- [ ] Explore a 2D version with libGDX
 
-**Recovery note:** The project was reconstructed with the help of ChatGPT when my PC was unavailable. Aetherfall remains my personal Java learning project.
+## Learning goals
 
-The console currently uses German and some English; documentation is written in English.
+This project is also a way to practice Java through a real, evolving application:
+
+- Object-oriented programming
+- Classes, objects, constructors and methods
+- Inheritance and shared parent classes
+- Enums and switch expressions
+- Collections (`HashMap`)
+- Loops and conditional logic
+- Random number generation
+- File writing
+- Separating game systems into packages
+- Debugging and Git version control
+
+---
 
 Developed by [NightGamer667](https://github.com/NightGamer667).
+
+*Aetherfall is a personal learning project and is still under active development.*
