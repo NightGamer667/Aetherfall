@@ -64,4 +64,11 @@ public class Entity {
     public void setMana(int Mana) {
         this.Mana = Mana;
     }
+
+
+    public String getEntityStats() {
+        return (Name + " (HP: " + Livepoints + ", Mana: " + Mana + ", Level: " + Level + ")");
+    }
+
+
 }

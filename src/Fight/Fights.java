@@ -4,6 +4,8 @@ import Enemies.Enemies;
 import Locations.Forest;
 import Parents.Entity;
 import player.Player;
+
+import java.util.Random;
 import java.util.Scanner;
 
 public class Fights {
@@ -14,10 +16,10 @@ public class Fights {
         boolean inFight = true;
         Entity enti = enemies.createMonster(player);
         Forest forest = new Forest();
+        Random r = new Random();
 
 
-
-            System.out.println("Ein "+ enti.getName() +" erscheint!");
+            System.out.println("Es Erscheint ein: " + enti.getEntityStats());
 
             while (inFight) {
 
@@ -31,13 +33,15 @@ public class Fights {
 
                 switch (input.nextInt()) {
 
+
                     case 1:
 
                         System.out.println(enti.getName() + " greift an");
 
-                        enti.setLivepoints(Math.max(0, enti.getLivepoints() - player.getDamage()));
-
+                        enti.setLivepoints(Math.max(0, enti.getLivepoints() - r.nextInt(player.getDamage(), player.getDamage() + 11)));
+                        System.out.println("Enemie stats: " + enti.getEntityStats());
                         if (enti.getLivepoints() > 0 ){
+
 
 
                             player.setHP(Math.max(0, player.getHP() - enti.getDamage()));
@@ -45,6 +49,12 @@ public class Fights {
                            player.getPlayerStats();
 
                         } else {
+
+                            int rMoney = r.nextInt(10, 30);
+                            player.addMoney(rMoney);
+                            System.out.println("Du Bekommst: " + rMoney);
+
+                            System.out.println(player.getMoneyString());
 
                             player.getPlayerStats();
                             inFight = false;

@@ -46,7 +46,14 @@ public class Inventory {
     }
 
     public void printInventory() {
-        System.out.println(inventory);
+        StringBuilder stringBuilder = new StringBuilder();
+
+        for (items items : inventory.keySet()){
+
+            stringBuilder.append(items.name()).append(", ").append(inventory.get(items)).append("\n");
+
+        }
+        System.out.println(stringBuilder);
     }
 
 }
