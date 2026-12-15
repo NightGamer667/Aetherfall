@@ -1,10 +1,13 @@
 package Fight;
 
 import Enemies.Enemies;
+import Game.Exit;
 import Locations.Forest;
 import Parents.Entity;
 import player.Player;
 
+import java.io.BufferedWriter;
+import java.io.Writer;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -13,6 +16,7 @@ public class Fights {
 
     public void startFight(Player player, Scanner input, Enemies enemies) {
 
+        BufferedWriter w;
         boolean inFight = true;
         Entity enti = enemies.createMonster(player);
         Forest forest = new Forest();
@@ -30,6 +34,8 @@ public class Fights {
                 System.out.println("1. Angreifen");
                 System.out.println("2. Verteidigen");
                 System.out.println("3. Fliehen");
+                System.out.println("4. Exit");
+
 
                 switch (input.nextInt()) {
 
@@ -78,6 +84,32 @@ public class Fights {
                         System.out.println("Schwächling");
                         inFight = false;
                         break;
+                    case 4:
+
+                        System.out.println("do you really want to exit all not saved data goes away");
+                        System.out.println("1. Yes");
+                        System.out.println("2. No\n");
+
+
+
+
+                        switch (input.nextInt()){
+                            case 1:
+                                System.out.println("bye bye");
+                                new Exit();
+                            break;
+
+                            case 2:
+                                forest.getForest();
+                            break;
+
+                        }
+
+
+
+
+
+                    break;
                 }
             }
 
