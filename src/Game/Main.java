@@ -44,6 +44,8 @@ public class Main {
         Inventory inv = player.getInventory();
         inv.printInventory();
 
+        forest.getForest();
+
         try {
 
             if(!file.exists() ){
@@ -58,16 +60,11 @@ public class Main {
             }
 
 
-
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
 
 
-
-
-
-        forest.getForest();
 
 
     }
