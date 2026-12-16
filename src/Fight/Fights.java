@@ -25,7 +25,15 @@ public class Fights {
 
             System.out.println("Es Erscheint ein: " + enti.getEntityStats());
 
+
             while (inFight) {
+
+                if (player.getHP() == 0) {
+                    System.out.println("Du bist tot");
+                    inFight = false;
+                    break;
+
+                }
 
 
                 System.out.println(player.getPlayerStats());
@@ -42,38 +50,33 @@ public class Fights {
 
                     case 1:
 
-                        System.out.println(enti.getName() + " greift an");
+
+                        player.getPlayerStats();
+                        System.out.println("Du greifst " + enti.getName() + " an");
 
                         enti.setLivepoints(Math.max(0, enti.getLivepoints() - r.nextInt(player.getDamage(), player.getDamage() + 11)));
-                        System.out.println("Enemie stats: " + enti.getEntityStats());
+
+
                         if (enti.getLivepoints() > 0 ){
-
-
-
+                            System.out.println("Enemie stats: " + enti.getEntityStats());
                             player.setHP(Math.max(0, player.getHP() - enti.getDamage()));
 
-                           player.getPlayerStats();
 
-                        } else {
-
+                        }else{
                             int rMoney = r.nextInt(10, 30);
                             player.addMoney(rMoney);
-                            System.out.println("Du Bekommst: " + rMoney);
+                            System.out.println("Du Bekommst: " + rMoney + "\n");
 
                             System.out.println(player.getMoneyString());
 
                             player.getPlayerStats();
                             inFight = false;
                             forest.getForest();
-
-
+                            break;
                         }
 
 
-                        if (player.getHP() == 0) {
-                            System.out.println("Du bist tot");
-                            inFight = false;
-                        }
+
                         break;
 
                     case 2:
