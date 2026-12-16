@@ -32,7 +32,7 @@ public class Main {
         //region Intro
         System.out.println(intro.getIntro());
         String name = input.nextLine();
-        player = new Player(name, 90, 0, 1, 15);
+        player = new Player(name, 90, 0, 1, 115);
         Inventory Inv = player.getInventory();
         Inv.addItem(items.POTIONS_SMALL, 10);
         player.addMoney(1000);

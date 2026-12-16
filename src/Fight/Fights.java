@@ -30,7 +30,6 @@ public class Fights {
 
                 if (player.getHP() == 0) {
                     System.out.println("Du bist tot");
-                    inFight = false;
                     break;
 
                 }
@@ -70,6 +69,9 @@ public class Fights {
                             System.out.println(player.getMoneyString());
 
                             player.getPlayerStats();
+
+                            new Win(enti);
+
                             inFight = false;
                             forest.getForest();
                             break;
@@ -94,8 +96,6 @@ public class Fights {
                         System.out.println("2. No\n");
 
 
-
-
                         switch (input.nextInt()){
                             case 1:
                                 System.out.println("bye bye");
@@ -107,10 +107,6 @@ public class Fights {
                             break;
 
                         }
-
-
-
-
 
                     break;
                 }
