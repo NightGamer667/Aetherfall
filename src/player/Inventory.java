@@ -22,6 +22,26 @@ public class Inventory {
         return inventory.getOrDefault(item, 0);
     }
 
+    public void useItem(items item, int amount){
+
+        int currentAmount = getAmount(item);
+        int sum = currentAmount - amount;
+
+        if (amount >= 0) {
+
+            if (sum <= 0) {
+                System.out.println("Not enough from " + item.name());
+            }
+
+            if (sum > 0) {
+                inventory.remove(item);
+                inventory.put(item, sum);
+            }
+            if (sum == 0) {
+                inventory.remove(item);
+            }
+        }
+    }
 
     public void removeItem(items item, int amount) {
 

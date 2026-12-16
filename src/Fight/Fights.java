@@ -99,7 +99,7 @@ public class Fights {
                         switch (input.nextInt()){
                             case 1:
                                 System.out.println("bye bye");
-                                new Exit();
+                                new Exit(0);
                             break;
 
                             case 2:

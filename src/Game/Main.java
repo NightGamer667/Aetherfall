@@ -37,8 +37,6 @@ public class Main {
         Inv.addItem(items.POTIONS_SMALL, 10);
         player.addMoney(1000);
 
-
-
         //endregion
 
         Inventory inv = player.getInventory();

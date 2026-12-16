@@ -1,7 +1,7 @@
 package Game;
 
 public class Exit {
-    public Exit(){
-        System.exit(0);
+    public Exit(int exitCode){
+        System.exit(exitCode);
     }
 }

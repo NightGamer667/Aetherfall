@@ -6,7 +6,7 @@ public enum items {
     POTIONS_MEDIUM(50, 200),
     POTIONS_LARGE(100, 400);
 
-    private final int strength;
+    private int strength;
     private final int price;
 
     items(int strength, int price) {
@@ -19,6 +19,10 @@ public enum items {
     }
     public int getPrice() {
         return price;
+    }
+
+    public void setStrenght(int s){
+        this.strength = s;
     }
 
 
