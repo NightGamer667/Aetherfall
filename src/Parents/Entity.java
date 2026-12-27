@@ -42,7 +42,9 @@ public class Entity {
     public void setName(String name) {
         Name = name;
     }
-    public void setDamage(int damage) { this.Damage = damage; }
+    public void setDamage(int damage) {
+        this.Damage = damage;
+    }
     public void setLivepoints(int Livepoints) {
         this.Livepoints = Livepoints;
     }

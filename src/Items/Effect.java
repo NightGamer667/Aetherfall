@@ -14,7 +14,6 @@ public class Effect extends ItemMaster {
     public void healEffect(Player player, items item, int amount){
         Inventory inv = player.getInventory();
         Level l = new Level();
-        int level = player.getLevel();
 
         if (player.getInventory().getAmount(item) > 0) {
             inv.useItem(item, amount);

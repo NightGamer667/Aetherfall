@@ -19,6 +19,7 @@ public class Fights {
         Forest forest = new Forest();
         Random r = new Random();
 
+        assert enti != null;
         System.out.println("Es erscheint ein: " + enti.getEntityStats());
 
         while (inFight) {
@@ -35,15 +36,12 @@ public class Fights {
             System.out.println("2. Verteidigen");
             System.out.println("3. Items");
             System.out.println("4. Fliehen");
-            System.out.println("5. Exit");
+            System.out.println("5. Exit Game");
 
             switch (input.nextInt()) {
 
                 case 1 -> {
-                    int damage = r.nextInt(
-                            player.getDamage(),
-                            player.getDamage() + 11
-                    );
+                    int damage = r.nextInt(player.getDamage(), player.getDamage() + 11);
 
                     enti.setLivepoints(
                             Math.max(0, enti.getLivepoints() - damage)
@@ -57,12 +55,12 @@ public class Fights {
                         player.setHP(Math.max(0, player.getHP() - enti.getDamage()));
 
                     } else {
-                        int rMoney = r.nextInt(10, 30);
-                        player.addMoney(rMoney);
+                        int randomMoney = r.nextInt(10, 30);
+                        player.addMoney(randomMoney);
 
                         new Win(enti);
 
-                        System.out.println("Du bekommst: " + rMoney + "g\n");
+                        System.out.println("Du bekommst: " + randomMoney + "g\n");
                         System.out.println(player.getMoneyString());
 
                         forest.getForest(input);
@@ -83,9 +81,8 @@ public class Fights {
                 }
 
                 case 5 -> {
-                    System.out.println(
-                            "Do you really want to exit? Unsaved data will be lost."
-                    );
+                    System.out.println("Do you really want to Exit the Game? Unsaved data will be lost.");
+
                     System.out.println("1. Yes");
                     System.out.println("2. No");
 

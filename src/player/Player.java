@@ -96,8 +96,8 @@ public class Player {
 
 
 
-    public void addMoney(int money){
-        int newMoney = getMoney() + money;
+    public void addMoney(int m){
+        int newMoney = getMoney() + m;
         setMoney(newMoney);
     }
 
