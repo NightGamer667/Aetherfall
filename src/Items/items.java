@@ -2,9 +2,9 @@ package Items;
 
 public enum items {
 
-    POTIONS_SMALL("", 20, 100),
-    POTIONS_MEDIUM("",50, 200),
-    POTIONS_LARGE("",100, 400);
+    POTIONS_SMALL("Small-Potion", 20, 100),
+    POTIONS_MEDIUM("Potion",50, 200),
+    POTIONS_LARGE("High-Potion",100, 400);
 
     private String name;
     private int strength;

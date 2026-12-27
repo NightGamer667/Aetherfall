@@ -15,9 +15,14 @@ import java.util.Scanner;
 
 public class MainMenu {
     public static Player player;
+    File file = new File("Save");
+    Intro intro = new Intro();
+    Forest forest = new Forest();
+    boolean firstTime = true;
 
     public void getMainMenu() {
         Scanner sc = new Scanner(System.in);
+
 
         System.out.println("Main Menu:");
         System.out.println();
@@ -32,19 +37,23 @@ public class MainMenu {
 
         switch (choice) {
             case 1:
-                File file = new File("Save");
-                Intro intro = new Intro();
-                Forest forest = new Forest();
 
-                System.out.println(intro.getIntro());
-                String name = sc.nextLine();
+                if(firstTime) {
+                    System.out.println(intro.getIntro());
+                    String name = sc.nextLine();
 
-                player = new Player(name, 90, 0, 1, 115);
-                Inventory inventory = player.getInventory();
-                inventory.addItem(items.POTIONS_SMALL, 10);
-                player.addMoney(1000);
+                    player = new Player(name, 90, 0, 1, 115);
+                    player.setMaxHP(player.getHP());
+                    player.setMaxDamage(player.getDamage());
+                    player.setMaxMana(player.getMana());
 
-                inventory.printInventory();
+                    Inventory inventory = player.getInventory();
+                    inventory.addItem(items.POTIONS_SMALL, 10);
+                    player.addMoney(1000);
+                    firstTime = false;
+                }
+
+
                 forest.getForest(sc);
 
                 try {
@@ -70,6 +79,11 @@ public class MainMenu {
 
             case 3:
                 System.out.println("ExitGame...");
+                try {
+                    Thread.sleep(5000);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
                 new Exit(0);
                 break;
 

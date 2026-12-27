@@ -9,6 +9,10 @@ public class Player {
     int Level;
     int Damage;
     int Money;
+    int maxHP;
+    int maxMana;
+    int maxLevel;
+    int maxDamage;
 
     public Player(String Name, int HP, int Mana, int Level, int damage) {
         this.Name = Name;
@@ -42,6 +46,19 @@ public class Player {
     public String getMoneyString() {
         return "Du Hast " + Money + "g";
     }
+    public int getMaxHP() {
+        return maxHP;
+    }
+    public int getMaxMana() {
+        return maxMana;
+    }
+    public int getMaxLevel() {
+        return maxLevel;
+    }
+    public int getMaxDamage() {
+        return maxDamage;
+    }
+
 
 
     public void setName(String name) {
@@ -62,6 +79,20 @@ public class Player {
     public void setMoney(int money) {
         Money = money;
     }
+    public void setMaxHP(int maxHP) {
+        this.maxHP = maxHP;
+    }
+    public void setMaxMana(int maxMana) {
+        this.maxMana = maxMana;
+
+    }
+    public void setMaxLevel(int maxLevel) {
+        this.maxLevel = maxLevel;
+    }
+    public void setMaxDamage(int maxDamage) {
+        this.maxDamage = maxDamage;
+    }
+
 
 
 

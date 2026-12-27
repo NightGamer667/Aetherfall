@@ -49,17 +49,12 @@ public class Fights {
                             Math.max(0, enti.getLivepoints() - damage)
                     );
 
-                    System.out.println("Du greifst einen "
-                            + enti.getName() + " an.");
+                    System.out.println("Du greifst einen " + enti.getName() + " an.");
 
                     if (enti.getLivepoints() > 0) {
-                        System.out.println("Enemie stats: "
-                                + enti.getEntityStats());
+                        System.out.println("Enemie stats: " + enti.getEntityStats());
 
-                        player.setHP(Math.max(
-                                0,
-                                player.getHP() - enti.getDamage()
-                        ));
+                        player.setHP(Math.max(0, player.getHP() - enti.getDamage()));
 
                     } else {
                         int rMoney = r.nextInt(10, 30);
@@ -79,7 +74,7 @@ public class Fights {
                         System.out.println("Wer muss sich denn verteidigen...");
 
                 case 3 ->
-                        player.getInventory().printInventory();
+                        player.getInventory().printInventory(input);
 
                 case 4 -> {
                     System.out.println("Schwächling");

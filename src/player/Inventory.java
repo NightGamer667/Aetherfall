@@ -4,6 +4,7 @@ import Game.Main;
 import Items.items;
 
 import java.util.HashMap;
+import java.util.Scanner;
 
 public class Inventory {
 
@@ -65,18 +66,26 @@ public class Inventory {
         return getAmount(item) > 0;
     }
 
-    public void printInventory() {
+    public void printInventory(Scanner scan) {
         StringBuilder stringBuilder = new StringBuilder();
         System.out.println("""
-                Item:          Amount:
+                Item:    Amount:
                 """);
+        int i = 0;
 
         for (items items : inventory.keySet()){
+            i++;
 
-            stringBuilder.append(items.getName()).append(", ").append(inventory.get(items)).append("\n");
+
+            stringBuilder.append(i).append(". ").append(items.getName()).append(", ").append(inventory.get(items)).append("\n");
 
         }
+
         System.out.println(stringBuilder);
+
+
     }
+
+
 
 }
