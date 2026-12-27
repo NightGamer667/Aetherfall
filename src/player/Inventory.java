@@ -67,10 +67,13 @@ public class Inventory {
 
     public void printInventory() {
         StringBuilder stringBuilder = new StringBuilder();
+        System.out.println("""
+                Item:          Amount:
+                """);
 
         for (items items : inventory.keySet()){
 
-            stringBuilder.append(items.name()).append(", ").append(inventory.get(items)).append("\n");
+            stringBuilder.append(items.getName()).append(", ").append(inventory.get(items)).append("\n");
 
         }
         System.out.println(stringBuilder);

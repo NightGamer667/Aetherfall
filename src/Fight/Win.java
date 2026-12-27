@@ -5,9 +5,9 @@ import Parents.Entity;
 public class Win {
 
     public Win(Entity en) {
-        System.out.println("""
+        System.out.printf("""
                 Conrgratulation you won against %s
-                """.formatted(en.getName()));
+                """, en.getName());
 
     }
 
