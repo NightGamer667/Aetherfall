@@ -16,9 +16,9 @@ public class Effect extends ItemMaster {
         Level l = new Level();
         int level = player.getLevel();
 
-        if (player.getInventory().getAmount(getItemType()) > 0) {
+        if (player.getInventory().getAmount(item) > 0) {
             inv.useItem(item, amount);
-            player.setHP(Math.min(l.lvlthp(player), player.getHP() + getItemType().getStrength()));
+            player.setHP(Math.min(l.lvlthp(player), player.getHP() + item.getStrength()));
 
         }
 
